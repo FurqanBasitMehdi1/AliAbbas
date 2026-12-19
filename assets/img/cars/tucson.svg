@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f6"/><stop offset="1" stop-color="#d9dee7"/></linearGradient>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e5e7eb"/><stop offset="1" stop-color="#a0a1a4"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6b82"/><stop offset="1" stop-color="#1f2937"/></linearGradient>
+    <radialGradient id="rim"><stop offset="0" stop-color="#e5e7eb"/><stop offset="1" stop-color="#9ca3af"/></radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect y="392" width="800" height="108" fill="#cfd5df"/>
+  <ellipse cx="410" cy="398" rx="345" ry="22" fill="#000" opacity=".18"/>
+  <circle cx="212" cy="346" r="62" fill="#2b2f36"/>
+  <circle cx="605" cy="346" r="62" fill="#2b2f36"/>
+  <path d="M 85 330 L 90 280 Q 95 254 132 249 L 222 241 L 282 176 Q 292 164 312 164 L 600 164 Q 626 164 641 185 L 690 244 Q 726 252 728 290 L 730 330 Q 730 346 714 346 L 101 346 Q 85 346 85 330 Z" fill="url(#paint)" stroke="#898a8d" stroke-width="2"/>
+  <path d="M 243 244 L 297 186 Q 302 180 312 180 L 430 180 L 430 244 Z" fill="url(#glass)"/>
+  <path d="M 445 180 L 590 180 Q 610 180 620 194 L 660 244 L 445 244 Z" fill="url(#glass)"/>
+  <line x1="438" y1="262" x2="438" y2="330" stroke="#898a8d" stroke-width="2"/>
+  <rect x="378" y="276" width="26" height="5" rx="2" fill="#7d7f81"/>
+  <rect x="478" y="276" width="26" height="5" rx="2" fill="#7d7f81"/>
+  <path d="M 150 318 L 690 318" stroke="#ffffff" stroke-opacity=".25" stroke-width="3"/>
+  <ellipse cx="702" cy="262" rx="18" ry="9" fill="#fff8d6" stroke="#b9b39a"/>
+  <rect x="84" y="280" width="16" height="16" rx="4" fill="#dc2626"/>
+  <circle cx="212" cy="346" r="58" fill="#1a1f29"/>
+  <circle cx="212" cy="346" r="46" fill="#22262e"/>
+  <circle cx="212" cy="346" r="29" fill="url(#rim)"/>
+  <g stroke="#6b7280" stroke-width="5"><line x1="212" y1="346" x2="239.0" y2="346.0"/><line x1="212" y1="346" x2="220.34441052543687" y2="371.6782167017684"/><line x1="212" y1="346" x2="190.1577175568164" y2="361.8718208681989"/><line x1="212" y1="346" x2="190.1547767694916" y2="330.13222693604246"/><line x1="212" y1="346" x2="220.33965202428195" y2="320.32023745993956"/></g>
+  <circle cx="212" cy="346" r="8" fill="#9ca3af"/>
+  <circle cx="605" cy="346" r="58" fill="#1a1f29"/>
+  <circle cx="605" cy="346" r="46" fill="#22262e"/>
+  <circle cx="605" cy="346" r="29" fill="url(#rim)"/>
+  <g stroke="#6b7280" stroke-width="5"><line x1="605" y1="346" x2="632.0" y2="346.0"/><line x1="605" y1="346" x2="613.3444105254368" y2="371.6782167017684"/><line x1="605" y1="346" x2="583.1577175568164" y2="361.8718208681989"/><line x1="605" y1="346" x2="583.1547767694916" y2="330.13222693604246"/><line x1="605" y1="346" x2="613.3396520242819" y2="320.32023745993956"/></g>
+  <circle cx="605" cy="346" r="8" fill="#9ca3af"/>
+  <text x="760" y="470" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7280">Ali &amp; Basit Car Showroom</text>
+</svg>
