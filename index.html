@@ -1,19 +1,17 @@
-<?php
-require 'config.php';
-$pageTitle  = 'New Cars for Sale';
-$activePage = 'home';
-
-$featured = $pdo->query("SELECT * FROM cars WHERE featured = 1 ORDER BY created_at DESC LIMIT 6")->fetchAll();
-if (!$featured) {
-    $featured = $pdo->query("SELECT * FROM cars ORDER BY created_at DESC LIMIT 6")->fetchAll();
-}
-$brands     = $pdo->query("SELECT brand, COUNT(*) AS total FROM cars GROUP BY brand ORDER BY brand")->fetchAll();
-$totalCars  = (int)$pdo->query("SELECT COALESCE(SUM(stock),0) FROM cars")->fetchColumn();
-$totalModel = (int)$pdo->query("SELECT COUNT(*) FROM cars")->fetchColumn();
-$happy      = (int)$pdo->query("SELECT COUNT(*) FROM orders WHERE status = 'Delivered'")->fetchColumn();
-
-require 'includes/header.php';
-?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New Cars for Sale | Ali &amp; Basit Car Showroom</title>
+    <meta name="description" content="Ali & Basit Car Showroom - Brand new cars at the best prices. Book your new car online.">
+    <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div id="site-header"></div>
 
 <!-- HERO -->
 <section class="hero">
@@ -24,57 +22,39 @@ require 'includes/header.php';
                 <h1 class="hero-title">Apni <span>Nayi Gaari</span> Ab Online Book Karein</h1>
                 <p class="hero-text">Ali &amp; Basit Car Showroom par har nayi car company warranty, original documents aur best market price ke saath. Ghar baithe car pasand karein, book karein, aur showroom se delivery lein.</p>
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="cars.php" class="btn btn-accent btn-lg"><i class="bi bi-car-front"></i> Browse New Cars</a>
-                    <a href="<?= e(wa_link('Assalam o Alaikum, mujhe new car book karni hai.')) ?>" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+                    <a href="cars.html" class="btn btn-accent btn-lg"><i class="bi bi-car-front"></i> Browse New Cars</a>
+                    <a href="#" id="heroWa" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg"><i class="bi bi-whatsapp"></i> WhatsApp</a>
                 </div>
             </div>
             <div class="col-lg-6">
-                <!-- Quick search -->
-                <form action="cars.php" method="get" class="search-box">
+                <form action="cars.html" method="get" class="search-box">
                     <h5 class="mb-3"><i class="bi bi-search"></i> Find Your New Car</h5>
                     <div class="row g-3">
                         <div class="col-sm-6">
                             <label class="form-label">Brand</label>
-                            <select name="brand" class="form-select">
-                                <option value="">All Brands</option>
-                                <?php foreach ($brands as $b): ?>
-                                    <option value="<?= e($b['brand']) ?>"><?= e($b['brand']) ?></option>
-                                <?php endforeach; ?>
-                            </select>
+                            <select name="brand" id="searchBrand" class="form-select"><option value="">All Brands</option></select>
                         </div>
                         <div class="col-sm-6">
                             <label class="form-label">Body Type</label>
                             <select name="body" class="form-select">
-                                <option value="">Any</option>
-                                <option>Sedan</option>
-                                <option>SUV</option>
-                                <option>Hatchback</option>
-                                <option>Crossover</option>
-                                <option>Pickup</option>
+                                <option value="">Any</option><option>Sedan</option><option>SUV</option>
+                                <option>Hatchback</option><option>Crossover</option><option>Pickup</option>
                             </select>
                         </div>
                         <div class="col-sm-6">
                             <label class="form-label">Max Budget</label>
                             <select name="max" class="form-select">
                                 <option value="">No Limit</option>
-                                <option value="3500000">35 Lac</option>
-                                <option value="5000000">50 Lac</option>
-                                <option value="7500000">75 Lac</option>
-                                <option value="10000000">1 Crore</option>
+                                <option value="3500000">35 Lac</option><option value="5000000">50 Lac</option>
+                                <option value="7500000">75 Lac</option><option value="10000000">1 Crore</option>
                                 <option value="20000000">2 Crore</option>
                             </select>
                         </div>
                         <div class="col-sm-6">
                             <label class="form-label">Transmission</label>
-                            <select name="trans" class="form-select">
-                                <option value="">Any</option>
-                                <option>Automatic</option>
-                                <option>Manual</option>
-                            </select>
+                            <select name="trans" class="form-select"><option value="">Any</option><option>Automatic</option><option>Manual</option></select>
                         </div>
-                        <div class="col-12">
-                            <button class="btn btn-accent w-100 btn-lg">Search Cars</button>
-                        </div>
+                        <div class="col-12"><button class="btn btn-accent w-100 btn-lg">Search Cars</button></div>
                     </div>
                 </form>
             </div>
@@ -86,10 +66,10 @@ require 'includes/header.php';
 <section class="stats">
     <div class="container">
         <div class="row g-3 text-center">
-            <div class="col-6 col-md-3"><div class="stat"><b><?= $totalModel ?></b><span>Models Available</span></div></div>
-            <div class="col-6 col-md-3"><div class="stat"><b><?= $totalCars ?></b><span>Cars in Stock</span></div></div>
-            <div class="col-6 col-md-3"><div class="stat"><b><?= count($brands) ?></b><span>Top Brands</span></div></div>
-            <div class="col-6 col-md-3"><div class="stat"><b><?= $happy ?>+</b><span>Cars Delivered</span></div></div>
+            <div class="col-6 col-md-3"><div class="stat"><b id="statModels">0</b><span>Models Available</span></div></div>
+            <div class="col-6 col-md-3"><div class="stat"><b id="statStock">0</b><span>Cars in Stock</span></div></div>
+            <div class="col-6 col-md-3"><div class="stat"><b id="statBrands">0</b><span>Top Brands</span></div></div>
+            <div class="col-6 col-md-3"><div class="stat"><b>100%</b><span>Brand New</span></div></div>
         </div>
     </div>
 </section>
@@ -102,37 +82,22 @@ require 'includes/header.php';
                 <span class="section-tag">Latest Stock</span>
                 <h2 class="section-title mb-0">Featured New Cars</h2>
             </div>
-            <a href="cars.php" class="btn btn-outline-dark">View All Cars <i class="bi bi-arrow-right"></i></a>
+            <a href="cars.html" class="btn btn-outline-dark">View All Cars <i class="bi bi-arrow-right"></i></a>
         </div>
-        <div class="row g-4">
-            <?php foreach ($featured as $c): ?>
-                <div class="col-sm-6 col-lg-4"><?php include 'includes/car-card.php'; ?></div>
-            <?php endforeach; ?>
-            <?php if (!$featured): ?>
-                <div class="col-12"><div class="alert alert-info">Abhi koi car stock mein nahi hai. Jald nayi gaariyan aa rahi hain!</div></div>
-            <?php endif; ?>
-        </div>
+        <div class="row g-4" id="featuredList"></div>
     </div>
 </section>
 
 <!-- BRANDS -->
-<?php if ($brands): ?>
 <section class="section bg-soft">
     <div class="container">
         <div class="text-center mb-4">
             <span class="section-tag">Shop by Brand</span>
             <h2 class="section-title">Our Brands</h2>
         </div>
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-            <?php foreach ($brands as $b): ?>
-                <a class="brand-pill" href="cars.php?brand=<?= urlencode($b['brand']) ?>">
-                    <?= e($b['brand']) ?> <small>(<?= (int)$b['total'] ?>)</small>
-                </a>
-            <?php endforeach; ?>
-        </div>
+        <div class="d-flex flex-wrap justify-content-center gap-3" id="brandList"></div>
     </div>
 </section>
-<?php endif; ?>
 
 <!-- HOW TO BUY -->
 <section class="section" id="how">
@@ -150,7 +115,7 @@ require 'includes/header.php';
     </div>
 </section>
 
-<!-- ABOUT / WHY US -->
+<!-- ABOUT -->
 <section class="section bg-dark-blue text-white" id="about">
     <div class="container">
         <div class="row g-5 align-items-center">
@@ -158,7 +123,7 @@ require 'includes/header.php';
                 <span class="section-tag light">About Us</span>
                 <h2 class="section-title text-white">Kyun Ali &amp; Basit Car Showroom?</h2>
                 <p class="text-white-50">Hum sirf aur sirf <b class="text-white">brand new cars</b> sell karte hain. Na used cars, na rent — sirf nayi gaariyan, seedha company se, poori imaandari aur transparent pricing ke saath.</p>
-                <a href="contact.php" class="btn btn-accent mt-2">Contact Us</a>
+                <a href="contact.html" class="btn btn-accent mt-2">Contact Us</a>
             </div>
             <div class="col-lg-7">
                 <div class="row g-3">
@@ -180,9 +145,46 @@ require 'includes/header.php';
                 <h3>Apni pasand ki car nahi mili?</h3>
                 <p class="mb-0">Humein batayein — hum aap ke liye order par nayi car mangwa denge.</p>
             </div>
-            <a href="contact.php" class="btn btn-light btn-lg"><i class="bi bi-chat-dots"></i> Inquiry Bhejein</a>
+            <a href="contact.html" class="btn btn-light btn-lg"><i class="bi bi-chat-dots"></i> Inquiry Bhejein</a>
         </div>
     </div>
 </section>
 
-<?php require 'includes/footer.php'; ?>
+<div id="site-footer"></div>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+    renderHeader('home');
+    renderFooter();
+
+    var cars = Store.cars();
+    var brands = {};
+    cars.forEach(function (c) { brands[c.brand] = (brands[c.brand] || 0) + 1; });
+    var brandNames = Object.keys(brands).sort();
+
+    document.getElementById('heroWa').href = waLink('Assalam o Alaikum, mujhe new car book karni hai.');
+    document.getElementById('statModels').textContent = cars.length;
+    document.getElementById('statStock').textContent = cars.reduce(function (s, c) { return s + (Number(c.stock) || 0); }, 0);
+    document.getElementById('statBrands').textContent = brandNames.length;
+
+    document.getElementById('searchBrand').innerHTML += brandNames.map(function (b) {
+        return '<option value="' + e(b) + '">' + e(b) + '</option>';
+    }).join('');
+
+    var featured = cars.filter(function (c) { return c.featured; });
+    if (!featured.length) featured = cars.slice();
+    featured = featured.slice(-6).reverse();
+    document.getElementById('featuredList').innerHTML = featured.length
+        ? featured.map(function (c) { return '<div class="col-sm-6 col-lg-4">' + carCard(c) + '</div>'; }).join('')
+        : '<div class="col-12"><div class="alert alert-info">Abhi koi car stock mein nahi hai. Jald nayi gaariyan aa rahi hain!</div></div>';
+
+    document.getElementById('brandList').innerHTML = brandNames.map(function (b) {
+        return '<a class="brand-pill" href="cars.html?brand=' + encodeURIComponent(b) + '">' + e(b) + ' <small>(' + brands[b] + ')</small></a>';
+    }).join('');
+</script>
+</body>
+</html>

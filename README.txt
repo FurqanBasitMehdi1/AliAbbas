@@ -1,94 +1,63 @@
 =====================================================
-   ALI & BASIT CAR SHOWROOM - New Cars Selling Website
+   ALI & BASIT CAR SHOWROOM - New Cars Website
+   (HTML + CSS + JavaScript + Bootstrap)
 =====================================================
 
-Technology: HTML, CSS, JavaScript, Bootstrap 5, PHP + MySQL
-(Bilkul light — koi framework ya composer nahi chahiye)
+KAISE CHALAYEIN?
+----------------
+1. Zip file ko "Extract All" karein (zip ke andar se seedha na kholein).
+2. Folder mein "index.html" par DOUBLE-CLICK karein. Bas! Website chal jayegi.
+   - Koi XAMPP, server, ya install ki zaroorat nahi.
+   - Bina internet ke bhi chalti hai (Bootstrap andar hi hai).
+   - Google Chrome ya Microsoft Edge behtareen hain.
 
+ADMIN PANEL
+-----------
+"admin.html" par double-click karein (ya website ke footer mein "Admin" link).
+   Username: admin
+   Password: admin123
+Login ke baad "Settings & Backup" se password zaroor badlein.
 
------------------------------------------------------
- 1) COMPUTER PAR KAISE CHALAYEIN (XAMPP)
------------------------------------------------------
-1. XAMPP install karein (https://www.apachefriends.org)
-2. XAMPP Control Panel kholein -> "Apache" aur "MySQL" START karein.
-3. Yeh poora folder "ali-basit-car-showroom" copy karke yahan paste karein:
-      C:\xampp\htdocs\
-4. Browser mein kholein:  http://localhost/phpmyadmin
-      -> upar "Import" tab -> "Choose File" -> database.sql select karein -> "Import/Go"
-   (Database "ali_basit_showroom" khud ban jayega, sample cars ke saath.)
-5. Website kholein:   http://localhost/ali-basit-car-showroom/
-6. Admin panel:       http://localhost/ali-basit-car-showroom/admin/
+Admin panel mein:
+ - Dashboard (models, stock, pending bookings, sales)
+ - Nayi car ADD / EDIT / DELETE — photo ke saath
+ - Stock seedha list se update, "Featured" star on/off
+ - Bookings: Pending -> Confirmed -> Delivered / Cancelled
+     ("Delivered" karne par stock khud 1 kam ho jata hai)
+ - Contact messages, WhatsApp par reply
+ - Backup download / restore, Reset data
 
-   Admin Login:
-      Username: admin
-      Password: admin123
-   ** Pehli dafa login ke baad "Change Password" se password zaroor badlein. **
+CUSTOMER SIDE
+-------------
+ - index.html    Home page (search, featured cars, brands, how to buy)
+ - cars.html     Saari new cars + filters (brand, body, fuel, budget) + sorting
+ - car.html      Car details, Bank Leasing calculator, Booking form
+ - contact.html  Contact form + WhatsApp
 
-
------------------------------------------------------
- 2) WEBSITE MEIN KYA KYA HAI
------------------------------------------------------
-CUSTOMER SIDE:
- - Home page: hero, car search, featured new cars, brands, "kaise khareedein" steps, about
- - New Cars page: brand / body type / transmission / fuel / budget filter + sorting
- - Car detail page: specs, colors, features, Bank Leasing (EMI) calculator
- - Online Booking form (Full Cash ya Bank Leasing) -> Booking number milta hai
- - Contact page (message form) + WhatsApp button har page par
- - Mobile friendly (Bootstrap)
-
-ADMIN PANEL:
- - Dashboard: total models, stock, pending bookings, sales
- - New car ADD / EDIT / DELETE (photo upload ke saath)
- - Stock quantity seedha list se update
- - Bookings: status Pending -> Confirmed -> Delivered / Cancelled
-     * "Delivered" karne par stock khud 1 kam ho jata hai
- - Contact messages dekhein, WhatsApp par reply
- - Password change
-
-Sirf NEW cars ka kaam hai — koi used cars, rent, ya kuch aur nahi.
-
-
------------------------------------------------------
- 3) APNI DETAILS KAHAN CHANGE KAREIN
------------------------------------------------------
-config.php file kholein (Notepad / VS Code) aur yeh badlein:
-   SITE_PHONE     -> showroom ka phone number
-   SITE_WHATSAPP  -> WhatsApp number (92300xxxxxxx format, bina +)
-   SITE_EMAIL     -> email
-   SITE_ADDRESS   -> showroom ka address
-   SITE_TIMING    -> timing
-
-Database password alag hai (online hosting par) to DB_USER / DB_PASS bhi wahin badlein.
+APNI DETAILS KAHAN BADLEIN
+--------------------------
+assets/js/config.js ko Notepad se kholein:
+   phone, whatsapp (92300xxxxxxx bina +), email, address, timing
 
 Sample cars ki prices sirf demo hain — admin panel se asal prices aur
-asal photos (JPG/PNG/WEBP, max 5MB) daal dein.
+asal photos daal dein.
 
+ZAROORI BAAT (data kahan save hota hai)
+--------------------------------------
+Is website mein database nahi hai — saara data (cars, bookings, messages)
+usi BROWSER mein save hota hai jahan aap website kholte hain.
+ - Isi computer aur isi browser mein data save rehta hai.
+ - Doosre computer/browser mein data nahi dikhega. Wahan le jaana ho to
+   Admin > Settings & Backup > "Download Backup", phir doosri jagah "Restore".
+ - Browser ki history/data clear karne se data mit sakta hai — backup rakhein.
+ - Admin password bhi isi browser mein hai, is liye yeh sirf aam hifazat hai;
+   asli online bookings ke liye baad mein server/database wala version chahiye hoga.
 
------------------------------------------------------
- 4) FOLDER STRUCTURE
------------------------------------------------------
- index.php        Home page
- cars.php         All new cars + filters
- car.php          Car detail + booking form
- contact.php      Contact page
- config.php       Database + showroom settings
- database.sql     Database (phpMyAdmin mein import karein)
- includes/        Header, footer, car card
- assets/          CSS, JS, sample car images
- uploads/         Admin ki upload ki hui car photos
- admin/           Admin panel
-
-
------------------------------------------------------
- 5) ONLINE HOSTING PAR DALNE SE PEHLE
------------------------------------------------------
- - Hosting ke cPanel mein MySQL database banayein, database.sql import karein
-   (agar "CREATE DATABASE" par error aaye to file se "CREATE DATABASE..." aur
-   "USE ali_basit_showroom;" wali lines hata kar dobara import karein).
- - config.php mein naye DB name / user / password likhein.
- - Admin password change karein.
- - database.sql file server se delete kar dein.
- - "uploads" folder ko write permission (755) honi chahiye.
-
-Note: Bootstrap aur icons internet (CDN) se load hote hain, is liye
-website kholte waqt internet on hona chahiye.
+FOLDER STRUCTURE
+----------------
+ index.html, cars.html, car.html, contact.html, admin.html
+ assets/css/     Design (style.css, admin.css)
+ assets/js/      config.js (settings), data.js (default cars), store.js,
+                 layout.js, admin.js
+ assets/img/     Sample car images
+ assets/vendor/  Bootstrap + Bootstrap Icons (offline)
