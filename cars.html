@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All New Cars | Ali &amp; Basit Car Showroom</title>
+    <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-head">
+    <div class="container">
+        <h1>New Cars Stock</h1>
+        <p class="mb-0">Brand new gaariyan — dekhein, compare karein aur online book karein.</p>
+    </div>
+</section>
+
+<section class="section pt-4">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Filters -->
+            <div class="col-lg-3">
+                <form class="filter-box" id="filterForm" onsubmit="return false">
+                    <h6 class="mb-3"><i class="bi bi-funnel"></i> Filter Cars</h6>
+                    <div class="mb-3"><input type="text" id="fQ" class="form-control" placeholder="Search e.g. Corolla"></div>
+                    <div class="mb-3"><label class="form-label">Brand</label><select id="fBrand" class="form-select"><option value="">All Brands</option></select></div>
+                    <div class="mb-3"><label class="form-label">Body Type</label><select id="fBody" class="form-select"><option value="">Any</option></select></div>
+                    <div class="mb-3"><label class="form-label">Transmission</label>
+                        <select id="fTrans" class="form-select"><option value="">Any</option><option>Automatic</option><option>Manual</option></select></div>
+                    <div class="mb-3"><label class="form-label">Fuel</label><select id="fFuel" class="form-select"><option value="">Any</option></select></div>
+                    <div class="mb-3"><label class="form-label">Max Budget</label><select id="fMax" class="form-select"><option value="">No Limit</option></select></div>
+                    <button type="button" id="resetBtn" class="btn btn-outline-dark w-100">Reset Filters</button>
+                </form>
+            </div>
+
+            <!-- Results -->
+            <div class="col-lg-9">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                    <div class="text-muted"><b class="text-dark" id="count">0</b> new cars found</div>
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="small text-muted text-nowrap" for="fSort">Sort by</label>
+                        <select id="fSort" class="form-select form-select-sm">
+                            <option value="new">Newest</option>
+                            <option value="price_low">Price: Low to High</option>
+                            <option value="price_high">Price: High to Low</option>
+                            <option value="name">Name (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row g-4" id="carList"></div>
+                <div class="empty-box d-none" id="emptyBox">
+                    <i class="bi bi-car-front"></i>
+                    <h5>Koi car nahi mili</h5>
+                    <p class="text-muted">Filters change karein ya humein inquiry bhejein — hum aap ke liye car mangwa denge.</p>
+                    <a href="contact.html" class="btn btn-accent">Send Inquiry</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+    renderHeader('cars');
+    renderFooter();
+
+    var cars = Store.cars();
+    function uniq(field) {
+        return cars.map(function (c) { return c[field]; })
+            .filter(function (v, i, a) { return v && a.indexOf(v) === i; }).sort();
+    }
+    function fill(id, list, labelFn) {
+        document.getElementById(id).innerHTML += list.map(function (v) {
+            return '<option value="' + e(v) + '">' + e(labelFn ? labelFn(v) : v) + '</option>';
+        }).join('');
+    }
+    fill('fBrand', uniq('brand'));
+    fill('fBody', uniq('body_type'));
+    fill('fFuel', uniq('fuel'));
+    fill('fMax', [3500000, 5000000, 7500000, 10000000, 15000000, 20000000, 30000000], priceShort);
+
+    var f = {
+        q: document.getElementById('fQ'), brand: document.getElementById('fBrand'),
+        body: document.getElementById('fBody'), trans: document.getElementById('fTrans'),
+        fuel: document.getElementById('fFuel'), max: document.getElementById('fMax'),
+        sort: document.getElementById('fSort')
+    };
+
+    // Home page search se aaye hue filters
+    ['q', 'brand', 'body', 'trans', 'fuel', 'max', 'sort'].forEach(function (k) {
+        var v = getParam(k);
+        if (v) f[k].value = v;
+    });
+
+    function render() {
+        var q = f.q.value.trim().toLowerCase();
+        var max = parseInt(f.max.value, 10) || 0;
+        var list = cars.filter(function (c) {
+            if (q && carTitle(c).toLowerCase().indexOf(q) === -1) return false;
+            if (f.brand.value && c.brand !== f.brand.value) return false;
+            if (f.body.value && c.body_type !== f.body.value) return false;
+            if (f.trans.value && c.transmission !== f.trans.value) return false;
+            if (f.fuel.value && c.fuel !== f.fuel.value) return false;
+            if (max && Number(c.price) > max) return false;
+            return true;
+        });
+        var s = f.sort.value;
+        list.sort(function (a, b) {
+            if (s === 'price_low') return a.price - b.price;
+            if (s === 'price_high') return b.price - a.price;
+            if (s === 'name') return carTitle(a).localeCompare(carTitle(b));
+            return b.id - a.id;
+        });
+        document.getElementById('count').textContent = list.length;
+        document.getElementById('carList').innerHTML = list.map(function (c) {
+            return '<div class="col-sm-6 col-xl-4">' + carCard(c) + '</div>';
+        }).join('');
+        document.getElementById('emptyBox').classList.toggle('d-none', list.length > 0);
+    }
+
+    Object.keys(f).forEach(function (k) {
+        f[k].addEventListener('input', render);
+        f[k].addEventListener('change', render);
+    });
+    document.getElementById('resetBtn').addEventListener('click', function () {
+        Object.keys(f).forEach(function (k) { f[k].value = k === 'sort' ? 'new' : ''; });
+        render();
+    });
+    render();
+</script>
+</body>
+</html>

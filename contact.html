@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us | Ali &amp; Basit Car Showroom</title>
+    <link href="assets/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-head">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p class="mb-0">Kisi bhi new car ke baare mein sawal? Humein message karein ya showroom tashreef layein.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5" id="contactInfo"></div>
+            <div class="col-lg-7">
+                <div class="box p-4">
+                    <h4 class="mb-3">Send us a Message</h4>
+                    <div id="formMsg"></div>
+                    <form id="contactForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6"><input class="form-control" name="name" placeholder="Your Name *"></div>
+                            <div class="col-md-6"><input class="form-control" name="phone" placeholder="Phone *"></div>
+                            <div class="col-md-6"><input class="form-control" type="email" name="email" placeholder="Email (optional)"></div>
+                            <div class="col-md-6">
+                                <select class="form-select" name="subject">
+                                    <option>New Car Inquiry</option><option>Price Information</option><option>Bank Leasing</option>
+                                    <option>Booking Status</option><option>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-12"><textarea class="form-control" name="message" rows="5" placeholder="Aap ka message *"></textarea></div>
+                            <div class="col-12"><button class="btn btn-accent btn-lg px-5">Send Message</button></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+    renderHeader('contact');
+    renderFooter();
+
+    function card(icon, title, body) {
+        return '<div class="contact-card"><i class="bi ' + icon + '"></i><div><h6>' + title + '</h6><p>' + body + '</p></div></div>';
+    }
+    document.getElementById('contactInfo').innerHTML =
+        card('bi-geo-alt-fill', 'Showroom Address', e(SITE.address)) +
+        card('bi-telephone-fill', 'Phone', '<a href="' + e(telLink()) + '">' + e(SITE.phone) + '</a>') +
+        card('bi-whatsapp', 'WhatsApp', '<a href="' + e(waLink()) + '" target="_blank" rel="noopener">Chat with us</a>') +
+        card('bi-envelope-fill', 'Email', e(SITE.email)) +
+        card('bi-clock-fill', 'Timing', e(SITE.timing));
+
+    var form = document.getElementById('contactForm');
+    form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var d = {};
+        new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
+        var errors = [];
+        if (d.name.length < 3) errors.push('Apna naam likhein.');
+        if (!/^[0-9+\-\s]{10,15}$/.test(d.phone)) errors.push('Sahi phone number likhein.');
+        if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) errors.push('Email sahi nahi hai.');
+        if (d.message.length < 5) errors.push('Message likhein.');
+
+        var box = document.getElementById('formMsg');
+        if (errors.length) {
+            box.innerHTML = '<div class="alert alert-danger small">' + errors.map(e).join('<br>') + '</div>';
+            return;
+        }
+        var list = Store.messages();
+        list.push({
+            id: Store.nextId(list), name: d.name, phone: d.phone, email: d.email || '',
+            subject: d.subject, message: d.message, is_read: false, created_at: new Date().toISOString()
+        });
+        if (!Store.saveMessages(list)) return;
+        form.reset();
+        box.innerHTML = '<div class="alert alert-success">Shukriya! Aap ka message mil gaya. Hum jald rabta karenge.</div>';
+    });
+</script>
+</body>
+</html>
